@@ -1,0 +1,89 @@
+name: xueqiu
+description: 雪球股票数据API工具 - 获取行情、财务、K线等数据
+version: 1.0.0
+
+commands:
+  - name: get_token
+    description: 自动获取或刷新雪球token（需要浏览器已登录雪球）
+    handler: get_token.py
+    
+  - name: quote
+    description: 获取股票实时行情（支持多股票）
+    handler: api_client.py:get_quote
+    params:
+      - name: symbols
+        type: string
+        required: true
+        description: 股票代码，如SH600000,SZ399001
+        
+  - name: detail
+    description: 获取股票详细信息（F10数据）
+    handler: api_client.py:get_detail
+    params:
+      - name: symbol
+        type: string
+        required: true
+        description: 股票代码，如SH600000
+        
+  - name: kline
+    description: 获取K线数据
+    handler: api_client.py:get_kline
+    params:
+      - name: symbol
+        type: string
+        required: true
+      - name: period
+        type: string
+        default: day
+      - name: count
+        type: int
+        default: 30
+        
+  - name: finance
+    description: 获取财务数据（利润表、资产负债表、现金流量表）
+    handler: api_client.py:get_finance
+    params:
+      - name: symbol
+        type: string
+        required: true
+      - name: report_type
+        type: string
+        default: income
+        description: income/balance/cash_flow
+        
+  - name: flow
+    description: 获取资金流向数据
+    handler: api_client.py:get_capital_flow
+    params:
+      - name: symbol
+        type: string
+        required: true
+        
+  - name: holders
+    description: 获取股东信息（十大股东、股东人数、机构持仓）
+    handler: api_client.py:get_holders
+    params:
+      - name: symbol
+        type: string
+        required: true
+      - name: holder_type
+        type: string
+        default: top
+        description: top/holders/org
+        
+  - name: test
+    description: 测试API连接
+    handler: api_client.py:test_api
+
+dependencies:
+  - pysnowball
+  - playwright
+  - requests
+
+token_file: xueqiu_token.txt
+
+examples:
+  - xueqiu quote SH600000
+  - xueqiu detail SH600519
+  - xueqiu kline SH600000 day 30
+  - xueqiu finance SH600000 income
